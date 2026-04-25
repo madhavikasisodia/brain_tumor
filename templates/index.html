@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Brain Tumor Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 Brain Tumor Detection</h1>
+    <p class="subtitle">Upload MRI scan image to detect tumor type</p>
+
+    <div class="card">
+
+        <!-- FORM -->
+        <form method="POST" action="/predict" enctype="multipart/form-data" onsubmit="showLoader()">
+            <input type="file" name="file" onchange="previewImage(event)" required>
+            <br>
+            <img id="preview" style="display:none;">
+            <br>
+            <button type="submit">Analyze</button>
+        </form>
+
+        <!-- LOADER -->
+        <div class="loader" id="loader">
+            <div></div><div></div><div></div>
+            <p>Analyzing...</p>
+        </div>
+
+        <!-- RESULT SECTION -->
+        {% if prediction %}
+        <div class="result">
+            <div class="prediction">Prediction: {{ prediction }}</div>
+            <div class="confidence">Confidence: {{ confidence }}</div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>
